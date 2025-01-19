@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Under Weight</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<link rel="stylesheet" type="text/css" href="calculatestyle.css">
+</head>
+<body>
+
+	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid" style=" background: #f0b27a;
+  padding-right: 15px;
+  padding-left: 15px;">
+    <a class="navbar-brand" href="#"><h1>Ladies'Fitness</h1></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" style="margin-top: 20px;">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="calculator.html">Calculator</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Recommendations
+          </a>
+          <ul class="dropdown-menu"style="background: #f0b27a;">
+            <li style="background: #f0b27a;"><a class="dropdown-item" href="under.html">UnderWeight</a></li>
+            <li style="background: #f0b27a;"><a class="dropdown-item" href="over.html">OverWeight</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="quiz.html">Knowledge Quiz</a>
+        </li>
+      </ul>
+      </div>
+  </div>
+</nav>
+
+<div class="exer" style="padding-left: 8px;">
+	<div>
+		<h3>For Underweight</h3>
+		<h5>Weight Gain Exercise You Can Try At Home</h5>
+		<table style="line-height: 22px;">
+			<tr>
+				<td>1</td>
+				<td>Push-ups</td>
+				<td>Targets abdominals, shoulders, chest muscles, triceps and wing muscles.</td>
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>Pull-ups</td>
+				<td>Primarily focus on biceps and latissimus dorsi.</td>
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>Squats</td>
+				<td>Help build muscles around the leg and hip region.</td>
+			</tr>
+			<tr>
+				<td>4</td>
+				<td>Crunches</td>
+				<td>Target abdominal muscles and obliques.</td>
+			</tr>
+			<tr>
+				<td>5</td>
+				<td>Lunges</td>
+				<td>Target abdominal muscles, hamstrings, gluteal muscles, calves and back muscles.</td>
+			</tr>
+			<tr>
+				<td>6</td>
+				<td>Bench Dips</td>
+				<td>Focus on triceps, chest muscles and front shoulders.</td>
+			</tr>
+			<tr>
+				<td>7</td>
+				<td>Glute Kickback</td>
+				<td>Strengthens the buttocks and the hamstrings.</td>
+			</tr>
+			<tr>
+				<td>8</td>
+				<td>Burpees</td>
+				<td>Great full body workout. Target arms, chest, abs, glutes, quads and hamstrings.</td>
+			</tr>
+			<tr>
+				<td>9</td>
+				<td>Deadlift</td>
+				<td>Increases overall muscle mass. Strengthens upper and lower back.</td>
+			</tr>
+			<tr>
+				<td>10</td>
+				<td>Bench Press</td>
+				<td>Builds shoulders, triceps and chest muscles.</td>
+			</tr>
+		</table>
+		<hr>
+	</div>
+</div>
+<div class="food">
+	<div class="first">
+		<img src="rmFoodgain.png">
+	</div>
+	<div class="second" style="padding-top: 10px;">
+		<h4>Food Recommendations to gain Weight</h4>
+		<p style="line-height:30px;">
+			Being underweight or skinny may have an underlying issue. Eating too few calories for a prolonged period makes you underweight that leads to different medical illnesses. Conversely, eating too many calories causes a person to become overweight, which is also a not good sign. 
+			Studies have shown that increasing the intake of fats and proteins might help you gain we
+			There are many foods and supplements available that help you to gain weight. But, instead of trying to gorge yourself with masses of sweet or fatty foods, choose high-calorie foods that provide energy and build muscle mass without all of the unhealthy fats that can cause you harm. Regular, age-appropriate exercise along with a healthy and calorie-rich diet is the best way to put on weight in a healthy manner. Avoid snacking between meals, ensure that you’re always hydrated and stick to your healthy, nutritious diet only. You’ll need a little perseverance but gaining weight is not a sprint, it takes patience and the results will be worth the wait. 
+		</p>
+	</div>
+</div>
+<div style="margin-left: 15px;">
+ <h2>Weight Gain Recommendations</h2>
+    
+    <label for="goal">What's your goal?</label>
+    <select id="goal">
+        <option value="gainMuscle">Gain Muscle</option>
+        <option value="gainWeight">Gain Weight</option>
+    </select>
+    
+    <button style="background: #f0b27a;color: white;"onclick="showRecommendations()">Get Recommendations</button>
+    <br><br>
+    
+    <h3>Exercise Recommendations</h3>
+    <ul id="exerciseList"></ul><br>
+    
+    <h3>Food Recommendations</h3>
+    <ul id="foodList"></ul>
+</div>
+
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-section about">
+      <h3>About Us</h3>
+      <p>
+        We are a team of passionate individuals dedicated to providing the best health and fitness resources.
+      </p>
+    </div>
+
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="calculator.html">Calculate</a></li>
+        <li><a href="under.html">UnderWeight</a></li>
+        <li><a href="over.html">OverWeight</a></li>
+        <li><a href="quiz.html">Knowledge Quiz</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><img src="facebook.png"></a>
+        <a href="#"><img src="instagram.png"></a>
+        <a href="#"><img src="twitter.png"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 Ladies'Fitness | All Rights Reserved</p>
+  </div>
+</footer>
+
+<script type="text/javascript">
+	function showRecommendations() {
+    const goal = document.getElementById('goal').value;
+
+    const exerciseList = document.getElementById('exerciseList');
+    const foodList = document.getElementById('foodList');
+
+    // Clear previous recommendations
+    exerciseList.innerHTML = '';
+    foodList.innerHTML = '';
+
+    let exercises = [];
+    let foods = [];
+
+    if (goal === 'gainMuscle') {
+        exercises = [
+            'Weight Lifting',
+            'Push-Ups',
+            'Pull-Ups',
+            'Squats',
+            'Deadlifts'
+        ];
+        foods = [
+            'Lean Protein (Chicken, Fish, Eggs)',
+            'Complex Carbohydrates (Brown Rice, Oats)',
+            'Healthy Fats (Avocado, Nuts)',
+            'Vegetables (Spinach, Broccoli)',
+            'Whole Milk'
+        ];
+    } else if (goal === 'gainWeight') {
+        exercises = [
+            'Resistance Training',
+            'Yoga',
+            'Swimming',
+            'Bodyweight Exercises'
+        ];
+        foods = [
+            'High-Calorie Foods (Nuts, Cheese)',
+            'Protein Shakes',
+            'Full-Fat Dairy',
+            'Starchy Vegetables (Potatoes, Sweet Potatoes)',
+            'Healthy Oils (Olive Oil, Coconut Oil)'
+        ];
+    }
+
+    // Display exercise recommendations
+    exercises.forEach(exercise => {
+        const li = document.createElement('li');
+        li.innerText = exercise;
+        exerciseList.appendChild(li);
+    });
+
+    // Display food recommendations
+    foods.forEach(food => {
+        const li = document.createElement('li');
+        li.innerText = food;
+        foodList.appendChild(li);
+    });
+}
+</script>
+</body>
+</html>

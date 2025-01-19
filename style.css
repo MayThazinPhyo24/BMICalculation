@@ -1,0 +1,111 @@
+body {
+  font-family: 'Inter', sans-serif;
+  font-variation-settings: 'wght' 400;
+}
+
+*{
+  text-decoration: none;
+}
+/* Targeting the specific paragraph */
+.container .one p {
+    margin: 0; /* Remove all margins */
+}
+
+/* Optional: You can also remove margin for all paragraphs within the container */
+.container p {
+    margin: 0; /* Remove margin for all paragraphs within the container */
+}
+
+.container{
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+.one{
+  font-size: 20px;
+  padding:0;
+  margin: 0;
+}
+.two{
+  float: right;
+  padding-left: 100px;
+  padding-top: 15px;
+}
+.two img{
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* CSS */
+.btn {
+  background: #f0b27a;
+  border: 1px solid #f0b27a;
+  border-radius: 6px;
+  box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-block;
+  font-family: nunito,roboto,proxima-nova,"proxima nova",sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 16px;
+  min-height: 40px;
+  outline: 0;
+  padding: 12px 14px;
+  margin-left: 250px;
+  text-align: center;
+  text-rendering: geometricprecision;
+  text-transform: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: middle;
+}
+
+.btn:hover,
+.btn:active {
+  background-color: initial;
+  background-position: 0 0;
+  color: #f0b27a;
+}
+.btn:active {
+  opacity: .5;
+}
+
+
+.context{
+  padding-left: 15px;
+  padding-top: 5px;
+}
+.image{
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+.right{
+  padding-top: 70px;
+}
+
+.footer{
+  padding-left: 600px;
+  background: #f0b27a;
+  padding-top: 25px;
+  height: 150px;
+  padding-bottom: 3px;
+ 
+}
+
+.food{
+  display: grid;
+  grid-gap: 1px;
+  grid-template-columns: 1fr 1fr;
+}
+.middle{
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+
+
