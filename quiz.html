@@ -3,303 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weight Knowledge Quiz</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <title>Fitness Knowledge Quiz | Ladies' Fitness</title>
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
     <style>
-          body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
+        :root {
+            --primary: #f0b27a;
+            --primary-dark: #d3975d;
+            --bg-soft: #fdfcf0;
+            --white: #ffffff;
+            --correct: #2ecc71;
+            --wrong: #e74c3c;
+            --accent: #2d3436;
         }
-        .question {
-            margin-bottom: 15px;
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--accent);
         }
-        .result {
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background: var(--primary) !important;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .navbar-brand h1 { font-size: 1.8rem; color: white; margin: 0; }
+        .nav-link { color: white !important; font-weight: 500; margin: 0 10px; }
+
+        /* --- QUIZ CONTAINER --- */
+        .quiz-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Custom Radio Buttons */
+        .option-container {
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            user-select: none;
+        }
+
+        .option-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 22px;
+            width: 22px;
+            background-color: #eee;
+            border-radius: 50%;
+        }
+
+        .option-container:hover input ~ .checkmark {
+            background-color: #ccc;
+        }
+
+        .option-container input:checked ~ .checkmark {
+            background-color: var(--primary);
+        }
+
+        /* Feedback Message Styling */
+        .feedback-msg {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none; /* Hidden by default */
+            color: white;
+        }
+
+        /* --- SUBMIT BUTTON --- */
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
             margin-top: 20px;
-            font-weight: bold;
+            margin-bottom: 80px;
+            transition: 0.3s;
         }
-         footer {
-  background-color: #f0b27a;
-  color: black;
-  padding: 20px 0;
-  text-align: center;
-}
 
-.footer-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  max-width: 1200px;
-  margin: 0 auto;
-}
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 10px 20px rgba(240, 178, 122, 0.3);
+        }
 
-.footer-section {
-  flex: 1;
-  padding: 10px;
-  min-width: 250px;
-}
-
-.footer-section h3 {
-  margin-bottom: 15px;
-  font-size: 18px;
-  text-transform: uppercase;
-  color:black;
-}
-
-.footer-section p {
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.footer-section ul {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-section ul li {
-  margin-bottom: 10px;
-}
-
-.footer-section ul li a {
-  color: black;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.footer-section ul li a:hover {
-  color: #ff6f61;
-}
-
-
-
-.footer-bottom {
-  margin-top: 20px;
-  font-size: 14px;
-}
+        /* --- FOOTER --- */
+        footer {
+            background: #2d3436;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        .footer-section h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 20px; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links a { color: #ccc; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .social-icons img { width: 30px; margin-right: 15px; filter: invert(1); }
+        .footer-bottom { border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 0.85rem; margin-top: 40px; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid" style=" background: #f0b27a;
-  padding-right: 15px;
-  padding-left: 15px;">
-    <a class="navbar-brand" href="#"><h1>Ladies'Fitness</h1></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent" style="margin-top: 20px;">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="home.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="calculator.html">Calculate</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Recommendations
-          </a>
-          <ul class="dropdown-menu"style="background: #f0b27a;">
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="under.html">UnderWeight</a></li>
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="over.html">OverWeight</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="quiz.html">Knowledge Quiz</a>
-        </li>
-        
-      </ul>
-      </div>
-  </div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#"><h1>Ladies'<span>Fitness</span></h1></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculator.html">Calculate</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Recommendations</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="under.html">UnderWeight</a></li>
+                        <li><a class="dropdown-item" href="over.html">OverWeight</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link active" href="quiz.html">Knowledge Quiz</a></li>
+            </ul>
+        </div>
+    </div>
 </nav>
-<div style="margin-left:15px;overflow: scroll;">
-    <h2>Knowledge Quiz</h2>
 
-    <div class="question">
-        <p>1. Which parameter is used to calculate body mass index of an individual?</p>
-        <input type="radio" id="q1a" name="q1" value="height">
-        <label for="q1a">Height</label><br>
-        <input type="radio" id="q1b" name="q1" value="weight">
-        <label for="q1b">Weight</label><br>
-        <input type="radio" id="q1c" name="q1" value="both">
-        <label for="q1c">Both height and weight</label><br>
-        <p id="ans1"></p>
+<div class="container">
+    <div class="quiz-header">
+        <h2>Fitness Knowledge Quiz</h2>
+        <p class="text-muted">Test your understanding of BMI and healthy weight management.</p>
     </div>
 
-    <div class="question">
-        <p>2. What is the approximate weight of an average adult human?</p>
-        <input type="radio" id="q2a" name="q2" value="60kg">
-        <label for="q2a">60 kg</label><br>
-        <input type="radio" id="q2b" name="q2" value="100kg">
-        <label for="q2b">100 kg</label><br>
-        <input type="radio" id="q2c" name="q2" value="200kg">
-        <label for="q2c">200 kg</label><br>
-        <p id="ans2"></p>
-    </div>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <!-- Question 1 -->
+            <div class="question-card">
+                <span class="question-text">1. Which parameter is used to calculate body mass index of an individual?</span>
+                <label class="option-container">Height
+                    <input type="radio" name="q1" id="q1a" value="height">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">Weight
+                    <input type="radio" name="q1" id="q1b" value="weight">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">Both height and weight
+                    <input type="radio" name="q1" id="q1c" value="both">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans1" class="feedback-msg"></div>
+            </div>
 
-    <div class="question">
-        <p>3. The BMI score is a screening tool which helps in the assessment of weight-related health risks.</p>
-        <input type="radio" id="q3a" name="q3" value="true">
-        <label for="q3a">True</label><br>
-        <input type="radio" id="q3b" name="q3" value="false">
-        <label for="q3b">False</label><br>
-        <p id="ans3"></p>
-    </div>
+            <!-- Question 2 -->
+            <div class="question-card">
+                <span class="question-text">2. What is the approximate weight of an average adult human?</span>
+                <label class="option-container">60 kg
+                    <input type="radio" name="q2" id="q2a" value="60kg">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">100 kg
+                    <input type="radio" name="q2" id="q2b" value="100kg">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">200 kg
+                    <input type="radio" name="q2" id="q2c" value="200kg">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans2" class="feedback-msg"></div>
+            </div>
 
-    <div class="question">
-        <p>4. The normal BMI for an adult is:</p>
-        <input type="radio" id="q4a" name="q4">
-        <label for="q4a">Less than 18.5</label><br>
-        <input type="radio" id="q4b" name="q4">
-        <label for="q4b">18.5 to 24.9</label><br>
-        <input type="radio" id="q4c" name="q4">
-        <label for="q4c">25 to 29.9</label><br>
-        <p id="ans4"></p>
-    </div>
+            <!-- Question 3 -->
+            <div class="question-card">
+                <span class="question-text">3. The BMI score is a screening tool which helps in the assessment of weight-related health risks.</span>
+                <label class="option-container">True
+                    <input type="radio" name="q3" id="q3a" value="true">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">False
+                    <input type="radio" name="q3" id="q3b" value="false">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans3" class="feedback-msg"></div>
+            </div>
 
-    <div class="question">
-        <p>5. Adults with a BMI score of 30 or higher are categorised as:</p>
-        <input type="radio" id="q5a" name="q5">
-        <label for="q5a">Normal</label><br>
-        <input type="radio" id="q5b" name="q5">
-        <label for="q5b">Overweight</label><br>
-        <input type="radio" id="q5c" name="q5">
-        <label for="q5c">Obese</label><br>
-        <p id="ans5"></p>
-    </div>
+            <!-- Question 4 -->
+            <div class="question-card">
+                <span class="question-text">4. The normal BMI for an adult is:</span>
+                <label class="option-container">Less than 18.5
+                    <input type="radio" name="q4" id="q4a">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">18.5 to 24.9
+                    <input type="radio" name="q4" id="q4b">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">25 to 29.9
+                    <input type="radio" name="q4" id="q4c">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans4" class="feedback-msg"></div>
+            </div>
 
-     <div class="question">
-        <p>6. Children should avoid snacking and eat only three meals a day.</p>
-        <input type="radio" id="q6a" name="q6">
-        <label for="q6a">True</label><br>
-        <input type="radio" id="q6b" name="q6">
-        <label for="q6b">False</label><br>
-        <p id="ans6"></p>
-    </div>
+            <!-- Question 5 -->
+            <div class="question-card">
+                <span class="question-text">5. Adults with a BMI score of 30 or higher are categorised as:</span>
+                <label class="option-container">Normal
+                    <input type="radio" name="q5" id="q5a">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">Overweight
+                    <input type="radio" name="q5" id="q5b">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">Obese
+                    <input type="radio" name="q5" id="q5c">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans5" class="feedback-msg"></div>
+            </div>
 
-    <div class="question">
-        <p>7. Healthy snacking may cause weight loss rather than weight gain.</p>
-        <input type="radio" id="q7a" name="q7">
-        <label for="q7a">True</label><br>
-        <input type="radio" id="q7b" name="q7">
-        <label for="q7b">False</label><br>
-        <p id="ans7"></p>
-    </div>
+            <!-- Question 6 -->
+            <div class="question-card">
+                <span class="question-text">6. Children should avoid snacking and eat only three meals a day.</span>
+                <label class="option-container">True
+                    <input type="radio" name="q6" id="q6a">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">False
+                    <input type="radio" name="q6" id="q6b">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans6" class="feedback-msg"></div>
+            </div>
 
-    <button style="background:#f0b27a;color: white;border: none;" onclick="checkAnswers()">Submit Answers</button>
+            <!-- Question 7 -->
+            <div class="question-card">
+                <span class="question-text">7. Healthy snacking may cause weight loss rather than weight gain.</span>
+                <label class="option-container">True
+                    <input type="radio" name="q7" id="q7a">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option-container">False
+                    <input type="radio" name="q7" id="q7b">
+                    <span class="checkmark"></span>
+                </label>
+                <div id="ans7" class="feedback-msg"></div>
+            </div>
+
+            <button class="btn-submit" onclick="checkAnswers()">Submit My Quiz</button>
+        </div>
+    </div>
 </div>
-<br>
+
 <footer>
-  <div class="footer-container">
-    <div class="footer-section about">
-      <h3>About Us</h3>
-      <p>
-        We are a team of passionate individuals dedicated to providing the best health and fitness resources.
-      </p>
+    <div class="container text-start">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h3>About Us</h3>
+                <p>Empowering women with reliable health information and tools to achieve their fitness goals.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="under.html">UnderWeight</a></li>
+                    <li><a href="over.html">OverWeight</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><img src="facebook.png" alt="FB"></a>
+                    <a href="#"><img src="instagram.png" alt="IG"></a>
+                    <a href="#"><img src="twitter.png" alt="TW"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Ladies'Fitness | All Rights Reserved
+        </div>
     </div>
-
-    <div class="footer-section links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="home.html">Home</a></li>
-        <li><a href="calculator.html">Calculate</a></li>
-        <li><a href="under.html">UnderWeight</a></li>
-        <li><a href="over.html">OverWeight</a></li>
-        <li><a href="quiz.html">Knowledge Quiz</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-section social">
-      <h3>Follow Us</h3>
-      <div class="social-icons">
-        <a href="#"><img src="facebook.png"></a>
-        <a href="#"><img src="instagram.png"></a>
-        <a href="#"><img src="twitter.png"></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2024 Ladies'Fitness | All Rights Reserved</p>
-  </div>
 </footer>
 
-    <script>
-        function checkAnswers() {
-        
-            // Question 1
-            if (document.getElementById('q1a').checked || doucment.getElementById('q1b').checked) {
-                    document.getElementById('ans1').innerHTML="Wrong! Correct answer is both weight and height";
-                    document.getElementById('ans1').style.backgroundColor= "red";
+<script>
+    function setFeedback(id, isCorrect, message) {
+        const element = document.getElementById(id);
+        element.style.display = "block";
+        element.innerHTML = message;
+        element.style.backgroundColor = isCorrect ? "#2ecc71" : "#e74c3c";
+    }
 
-                }
-            else if(document.getElementById('q1c').checked){
-                document.getElementById('ans1').innerHTML = "Correct!";
-                document.getElementById('ans1').style.backgroundColor= "green";
-            }
-
-            // Question 2
-            if (document.getElementById('q2a').checked) {
-                document.getElementById('ans2').innerHTML = "Correct!"
-                document.getElementById('ans2').style.backgroundColor= "green";
-            }else if(document.getElementById('q2b').checked || document.getElementById('q2c').checked){
-                document.getElementById('ans2').innerHTML ="Wrong! Correct answer is 60kg";
-                document.getElementById('ans2').style.backgroundColor= "red";
-            }
-
-            // Question 3
-            if (document.getElementById('q3b').checked) {
-                document.getElementById('ans3').innerHTML="Incorrect!";
-                document.getElementById('ans3').style.backgroundColor= "red";
-            }else{
-            document.getElementById('ans3').innerHTML ="Correct!";
-            document.getElementById('ans3').style.backgroundColor= "green";
-            }
-
-            //Question 4
-            if(document.getElementById('q4b').checked){
-                document.getElementById('ans4').innerHTML ="Correct!";
-                document.getElementById('ans4').style.backgroundColor = "green";
-
-            }else{
-                document.getElementById('ans4').innerHTML = "Wrong! Correct answer is 18.5 to 24.9";
-                document.getElementById('ans4').style.backgroundColor = "red";
-
-            }
-
-            //Question 5
-            if(document.getElementById('q5c').checked){
-                document.getElementById('ans5').innerHTML ="Correct!";
-                document.getElementById('ans5').style.backgroundColor = "green";
-
-            }else{
-                document.getElementById('ans5').innerHTML = "Wrong! Correct answer is obese";
-                document.getElementById('ans5').style.backgroundColor = "red";
-
-            }
-
-            //Question 6
-            if(document.getElementById('q6a').checked)
-            {
-                document.getElementById('ans6').innerHTML = "Incorrect";
-                document.getElementById('ans6').style.backgroundColor = "red";
-            }else{
-                document.getElementById('ans6').innerHTML = "Correct";
-                document.getElementById('ans6').style.backgroundColor = "green";
-            }
-
-            //Question 7
-            if(document.getElementById('q7b').checked)
-            {
-                document.getElementById('ans7').innerHTML = "Incorrect";
-                document.getElementById('ans7').style.backgroundColor = "red";
-            }else{
-                document.getElementById('ans7').innerHTML = "Correct";
-                document.getElementById('ans7').style.backgroundColor = "green";
-            }
-
+    function checkAnswers() {
+        // Q1
+        if (document.getElementById('q1c').checked) {
+            setFeedback('ans1', true, "Correct!");
+        } else {
+            setFeedback('ans1', false, "Wrong! BMI uses both weight and height.");
         }
-    </script>
+
+        // Q2
+        if (document.getElementById('q2a').checked) {
+            setFeedback('ans2', true, "Correct!");
+        } else {
+            setFeedback('ans2', false, "Wrong! The average is approximately 60kg.");
+        }
+
+        // Q3
+        if (document.getElementById('q3a').checked) {
+            setFeedback('ans3', true, "Correct!");
+        } else {
+            setFeedback('ans3', false, "Incorrect! BMI is indeed a screening tool.");
+        }
+
+        // Q4
+        if (document.getElementById('q4b').checked) {
+            setFeedback('ans4', true, "Correct!");
+        } else {
+            setFeedback('ans4', false, "Wrong! Normal range is 18.5 to 24.9.");
+        }
+
+        // Q5
+        if (document.getElementById('q5c').checked) {
+            setFeedback('ans5', true, "Correct!");
+        } else {
+            setFeedback('ans5', false, "Wrong! A score of 30+ is Obese.");
+        }
+
+        // Q6
+        if (document.getElementById('q6b').checked) {
+            setFeedback('ans6', true, "Correct! Healthy snacks are vital for children.");
+        } else {
+            setFeedback('ans6', false, "Incorrect! Snacks are recommended for growing kids.");
+        }
+
+        // Q7
+        if (document.getElementById('q7a').checked) {
+            setFeedback('ans7', true, "Correct! It keeps metabolism high and prevents overeating.");
+        } else {
+            setFeedback('ans7', false, "Incorrect! Healthy snacking can aid weight loss.");
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
 
 </body>
 </html>

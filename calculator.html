@@ -1,216 +1,341 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="calculatestyle.css">
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="stylesheet" type="text/css" href="calculatestyle.css">
-    <title>BMI Calculation</title>
+    <title>BMI Calculation | Ladies' Fitness</title>
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #f0b27a;
+            --primary-dark: #d3975d;
+            --bg-soft: #fdfcf0;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-soft);
+            color: #2d3436;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background: var(--primary) !important;
+            box-shadow: var(--shadow);
+        }
+        .navbar-brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 0;
+            color: white;
+        }
+        .nav-link { color: white !important; font-weight: 500; }
+        .dropdown-menu { background: var(--primary); border: none; }
+        .dropdown-item:hover { background: var(--primary-dark); color: white; }
+
+        /* --- CALCULATOR CARD --- */
+        .calc-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+        }
+
+        .unit-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        label { font-weight: 600; margin-bottom: 5px; display: block; }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(240, 178, 122, 0.2);
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .calc-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- RESULTS --- */
+        .result-box {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            background: white;
+            display: none; /* Shown via JS */
+        }
+
+        #result {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        /* --- RECOMMENDATION LINKS --- */
+        .rec-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .rec-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .rec-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.03);
+            color: var(--primary-dark);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #2d3436;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-section { margin-bottom: 30px; min-width: 250px; }
+        .footer-section h3 { color: var(--primary); font-size: 1.2rem; }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section a { color: #ccc; text-decoration: none; }
+        .footer-section a:hover { color: white; }
+        .social-icons img { width: 30px; margin-right: 10px; filter: invert(1); }
+        .footer-bottom { text-align: center; border-top: 1px solid #444; padding-top: 20px; margin-top: 20px; }
+
+        @media (max-width: 576px) {
+            .rec-section { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid" style=" background: #f0b27a;
-  padding-right: 15px;
-  padding-left: 15px;">
-    <a class="navbar-brand" href="#"><h1>Ladies'Fitness</h1></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent" style="margin-top: 20px;">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="home.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="calculator.html">Calculate</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Recommendations
-          </a>
-          <ul class="dropdown-menu"style="background: #f0b27a;">
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="under.html">UnderWeight</a></li>
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="over.html">OverWeight</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="quiz.html">Knowledge Quiz</a>
-        </li>
-      </ul>
-      </div>
-  </div>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="#"><h1>Ladies' Fitness</h1></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="calculator.html">Calculate</a></li>
+                <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="recDropdown" role="button" data-bs-toggle="dropdown">
+                            Recommendations
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="under.html">UnderWeight</a></li>
+                            <li><a class="dropdown-item" href="over.html">OverWeight</a></li>
+                        </ul>
+                    </li>
+                <li class="nav-item"><a class="nav-link" href="quiz.html">Knowledge Quiz</a></li>
+            </ul>
+        </div>
+    </div>
 </nav>
 
-    <section id="calories-section">
+<div class="calc-container">
+    <div class="glass-card">
         <h2>BMI Calculator</h2>
-        <form id="calorie-calculator-form">
-            <input type="radio" id="us" name="rdo" checked> US (Imperial) &nbsp;
-            <input type="radio" name="rdo" id="metric"> Metric<br><br>
-
-            <label for="age">Age:</label>
-            <input type="number" id="age" placeholder="5-100yrs">
+        
+        <div class="unit-toggle">
             <div>
-            <label for="weight">Weight:</label>
-            <input type="number" id="weight" placeholder="Enter weight">
+                <input type="radio" id="us" name="unit" checked>
+                <label for="us" style="display:inline"> US Imperial</label>
             </div>
+            <div>
+                <input type="radio" id="metric" name="unit">
+                <label for="metric" style="display:inline"> Metric</label>
+            </div>
+        </div>
 
-            <label for="height" id="hg">Height:</label>
-            <input type="number" id="height" placeholder="Enter height">
+        <form id="bmi-form">
+            <label for="age">Age</label>
+            <input type="number" id="age" placeholder="e.g. 25" required min="5" max="100">
 
-            <button type="submit" style="background: #f0b27a; color: white;">Calculate BMI</button>
+            <label for="weight" id="weight-label">Weight (lbs)</label>
+            <input type="number" id="weight" step="0.1" placeholder="Enter weight" required>
+
+            <label for="height" id="height-label">Height (inches)</label>
+            <input type="number" id="height" step="0.1" placeholder="Enter height" required>
+
+            <button type="submit" class="calc-btn">Calculate Now</button>
         </form>
-        <h3>BMI result: <span id="result"></span></h3>
-    </section>
 
-    <section id="exercise-section">
-        <h2>Recommendations For UnderWeight</h2>
-        <p id="exercise-suggestion"><a href="under.html">Here</a> we give you some of the exercise recommendations.</p>
-    </section>
-
-    <section id="food-section">
-        <h2>Recommendations For OverWeight/Obesity</h2>
-        <p id="food-recommendation"><a href="over.html">Here</a> we give you some of the food recommendations.</p>
-    </section>
-    
-    <footer>
-  <div class="footer-container">
-    <div class="footer-section about">
-      <h3>About Us</h3>
-      <p>
-        We are a team of passionate individuals dedicated to providing the best health and fitness resources.
-      </p>
+        <div class="result-box" id="result-box">
+            <p class="mb-1">Your Result:</p>
+            <span id="result"></span>
+            <div class="rec-section">
+                <a href="under.html" class="rec-card">
+                    <strong>Underweight</strong><br><small>View Plan</small>
+                </a>
+                <a href="over.html" class="rec-card">
+                    <strong>Overweight</strong><br><small>View Plan</small>
+                </a>
+            </div>
+        </div>
     </div>
+</div>
 
-    <div class="footer-section links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="home.html">Home</a></li>
-        <li><a href="calculator.html">Calculate</a></li>
-        <li><a href="under.html">UnderWeight</a></li>
-        <li><a href="over.html">OverWeight</a></li>
-        <li><a href="quiz.html">Knowledge Quiz</a></li>
-      </ul>
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>Empowering women to achieve their health goals through simple, effective fitness tools and knowledge.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="calculator.html">Calculate</a></li>
+                <li><a href="quiz.html">Knowledge Quiz</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><img src="facebook.png" alt="fb"></a>
+                <a href="#"><img src="instagram.png" alt="ig"></a>
+                <a href="#"><img src="twitter.png" alt="tw"></a>
+            </div>
+        </div>
     </div>
-
-    <div class="footer-section social">
-      <h3>Follow Us</h3>
-      <div class="social-icons">
-        <a href="#"><img src="facebook.png"></a>
-        <a href="#"><img src="instagram.png"></a>
-        <a href="#"><img src="twitter.png"></a>
-      </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Ladies' Fitness | All Rights Reserved</p>
     </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2024 Ladies'Fitness | All Rights Reserved</p>
-  </div>
 </footer>
 
+<script>
+    const usRadio = document.getElementById('us');
+    const metricRadio = document.getElementById('metric');
+    const weightLabel = document.getElementById('weight-label');
+    const heightLabel = document.getElementById('height-label');
+    const weightInput = document.getElementById('weight');
+    const heightInput = document.getElementById('height');
+    const resultBox = document.getElementById('result-box');
+    const resultDisplay = document.getElementById('result');
 
-    <script type="text/javascript">
-        // Function to update the placeholders based on the selected unit
-        function updatePlaceholders() {
-            const usRadio = document.getElementById('us');
-            const weightInput = document.getElementById('weight');
-            const heightInput = document.getElementById('height');
-
-            if (usRadio.checked) {
-                weightInput.placeholder = "pounds";
-                heightInput.placeholder = "inches";
-            } else {
-                weightInput.placeholder = "kilograms";
-                heightInput.placeholder = "centimeters";
-            }
-        }
-
-        // Function to calculate BMI
-        function calculateBMI(event) {
-            event.preventDefault(); // Prevent form submission
-
-            const weight = Number(document.getElementById("weight").value);
-            const height = Number(document.getElementById("height").value);
-            const age = Number(document.getElementById("age").value);
-            let result = 0;
-
-            if (document.getElementById('us').checked) {
-                // BMI calculation for US (Imperial)
-               // result = (weight / (height * height)) * 703;
-                //let heightInInches = (feet * 12) +inches;
-                //let result = (weight / (heightInInches * heightInInches)) * 703;
-                result = (weight*703)/(height*height);
-            
-            } else {
-                // BMI calculation for Metric
-                result = weight / ((height / 100) ** 2);
-            }
-
-            let ans = '';
-    if (age >= 20) {
-        // Adult BMI Categories
-        if (result < 16) {
-            ans = "Severe Thinness";
-        } else if (result >= 16 && result < 17) {
-            ans = "Moderate Thinness";
-        } else if (result >= 17 && result < 18.5) {
-            ans = "Mild Thinness";
-        } else if (result >= 18.5 && result < 25) {
-            ans = "Normal";
-        } else if (result >= 25 && result < 30) {
-            ans = "Overweight";
+    function updateUnits() {
+        if (usRadio.checked) {
+            weightLabel.innerText = "Weight (pounds)";
+            heightLabel.innerText = "Height (inches)";
+            weightInput.placeholder = "lbs";
+            heightInput.placeholder = "in";
         } else {
-            ans = "Obese";
-        }
-    } else {
-        // BMI categorization for under 20
-        if (result < 5) {
-            ans = "Underweight (below 5th percentile)";
-        } else if (result >= 5 && result < 85) {
-            ans = "Normal weight (5th to 85th percentile)";
-        } else if (result >= 85 && result < 95) {
-            ans = "Overweight (85th to 95th percentile)";
-        } else {
-            ans = "Obese (above 95th percentile)";
+            weightLabel.innerText = "Weight (kilograms)";
+            heightLabel.innerText = "Height (centimeters)";
+            weightInput.placeholder = "kg";
+            heightInput.placeholder = "cm";
         }
     }
 
-    document.getElementById("result").textContent = `${result.toFixed(2)} (${ans})`;
-}
-        
+    usRadio.addEventListener('change', updateUnits);
+    metricRadio.addEventListener('change', updateUnits);
 
-        // Attach event listeners when the DOM is fully loaded
-        window.onload = function() {
-            const usRadio = document.getElementById('us');
-            const metricRadio = document.getElementById('metric');
-            
-            usRadio.addEventListener('change', updatePlaceholders);
-            metricRadio.addEventListener('change', updatePlaceholders);
+    document.getElementById('bmi-form').addEventListener('submit', function(e) {
+        e.preventDefault();
 
-            document.getElementById('calorie-calculator-form').addEventListener('submit', calculateBMI);
+        const w = parseFloat(weightInput.value);
+        const h = parseFloat(heightInput.value);
+        const age = parseInt(document.getElementById('age').value);
+        let bmi = 0;
 
-            // Set initial placeholders
-            updatePlaceholders();
-        };
-
-        //update recommendation link
-        function updateRecommendations() {
-        // Define new URLs
-        var newExerciseUrl = 'https://example.com/new-exercise';
-        var newFoodUrl = 'https://example.com/new-food';
-        
-        var result = document.getElementById("result").value;
-         // Update the exercise link
-        document.getElementById('exercise-link').href = newExerciseUrl;
-    
-        // Update the food link
-        document.getElementById('food-link').href = newFoodUrl;
+        if (usRadio.checked) {
+            bmi = (w * 703) / (h * h);
+        } else {
+            bmi = w / ((h / 100) ** 2);
         }
 
+        let category = '';
+        if (age >= 20) {
+            if (bmi < 18.5) category = "Underweight";
+            else if (bmi < 25) category = "Normal";
+            else if (bmi < 30) category = "Overweight";
+            else category = "Obese";
+        } else {
+            // simplified child category
+            if (bmi < 15) category = "Underweight";
+            else if (bmi < 22) category = "Normal";
+            else category = "Overweight/Obese";
+        }
 
-    </script>
+        resultDisplay.innerText = `${bmi.toFixed(2)} - ${category}`;
+        resultBox.style.display = 'block';
+        
+        // Auto-scroll to result on mobile
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+</script>
+
 </body>
 </html>

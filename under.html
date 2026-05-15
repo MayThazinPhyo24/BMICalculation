@@ -1,235 +1,301 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Under Weight</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-	<link rel="stylesheet" type="text/css" href="style.css">
-	<link rel="stylesheet" type="text/css" href="calculatestyle.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Underweight Guide | Ladies' Fitness</title>
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #f0b27a;
+            --primary-dark: #d3975d;
+            --bg-soft: #fdfcf0;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-soft);
+            color: #2d3436;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background: var(--primary) !important;
+            padding: 15px 0;
+        }
+        .navbar-brand h1 { font-size: 1.8rem; color: white; margin: 0; }
+        .nav-link { color: white !important; font-weight: 500; margin: 0 10px; }
+        .dropdown-menu { background: var(--primary); border: none; }
+        .dropdown-item:hover { background: var(--primary-dark); color: white; }
+
+        /* --- EXERCISE SECTION --- */
+        .section-padding { padding: 80px 0; }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .exercise-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .exercise-card span {
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- FOOD SECTION --- */
+        .food-box {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .food-content { padding: 50px; }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- GOAL SELECTOR --- */
+        .goal-section {
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+        .custom-select {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .btn-custom {
+            background: var(--white);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #2d3436;
+            color: white;
+        }
+
+        .result-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .result-list li {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #2d3436;
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 100px;
+        }
+        .footer-section h3 { color: var(--primary); font-size: 1.2rem; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links a { color: #ccc; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .social-icons img { width: 30px; margin-right: 15px; filter: invert(1); }
+        .footer-bottom { border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
 </head>
 <body>
 
-	<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid" style=" background: #f0b27a;
-  padding-right: 15px;
-  padding-left: 15px;">
-    <a class="navbar-brand" href="#"><h1>Ladies'Fitness</h1></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent" style="margin-top: 20px;">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="home.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="calculator.html">Calculator</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Recommendations
-          </a>
-          <ul class="dropdown-menu"style="background: #f0b27a;">
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="under.html">UnderWeight</a></li>
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="over.html">OverWeight</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="quiz.html">Knowledge Quiz</a>
-        </li>
-      </ul>
-      </div>
-  </div>
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#"><h1>Ladies'<span>Fitness</span></h1></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculator.html">Calculator</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Recommendations</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="under.html">UnderWeight</a></li>
+                        <li><a class="dropdown-item" href="over.html">OverWeight</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="quiz.html">Knowledge Quiz</a></li>
+            </ul>
+        </div>
+    </div>
 </nav>
 
-<div class="exer" style="padding-left: 8px;">
-	<div>
-		<h3>For Underweight</h3>
-		<h5>Weight Gain Exercise You Can Try At Home</h5>
-		<table style="line-height: 22px;">
-			<tr>
-				<td>1</td>
-				<td>Push-ups</td>
-				<td>Targets abdominals, shoulders, chest muscles, triceps and wing muscles.</td>
-			</tr>
-			<tr>
-				<td>2</td>
-				<td>Pull-ups</td>
-				<td>Primarily focus on biceps and latissimus dorsi.</td>
-			</tr>
-			<tr>
-				<td>3</td>
-				<td>Squats</td>
-				<td>Help build muscles around the leg and hip region.</td>
-			</tr>
-			<tr>
-				<td>4</td>
-				<td>Crunches</td>
-				<td>Target abdominal muscles and obliques.</td>
-			</tr>
-			<tr>
-				<td>5</td>
-				<td>Lunges</td>
-				<td>Target abdominal muscles, hamstrings, gluteal muscles, calves and back muscles.</td>
-			</tr>
-			<tr>
-				<td>6</td>
-				<td>Bench Dips</td>
-				<td>Focus on triceps, chest muscles and front shoulders.</td>
-			</tr>
-			<tr>
-				<td>7</td>
-				<td>Glute Kickback</td>
-				<td>Strengthens the buttocks and the hamstrings.</td>
-			</tr>
-			<tr>
-				<td>8</td>
-				<td>Burpees</td>
-				<td>Great full body workout. Target arms, chest, abs, glutes, quads and hamstrings.</td>
-			</tr>
-			<tr>
-				<td>9</td>
-				<td>Deadlift</td>
-				<td>Increases overall muscle mass. Strengthens upper and lower back.</td>
-			</tr>
-			<tr>
-				<td>10</td>
-				<td>Bench Press</td>
-				<td>Builds shoulders, triceps and chest muscles.</td>
-			</tr>
-		</table>
-		<hr>
-	</div>
-</div>
-<div class="food">
-	<div class="first">
-		<img src="rmFoodgain.png">
-	</div>
-	<div class="second" style="padding-top: 10px;">
-		<h4>Food Recommendations to gain Weight</h4>
-		<p style="line-height:30px;">
-			Being underweight or skinny may have an underlying issue. Eating too few calories for a prolonged period makes you underweight that leads to different medical illnesses. Conversely, eating too many calories causes a person to become overweight, which is also a not good sign. 
-			Studies have shown that increasing the intake of fats and proteins might help you gain we
-			There are many foods and supplements available that help you to gain weight. But, instead of trying to gorge yourself with masses of sweet or fatty foods, choose high-calorie foods that provide energy and build muscle mass without all of the unhealthy fats that can cause you harm. Regular, age-appropriate exercise along with a healthy and calorie-rich diet is the best way to put on weight in a healthy manner. Avoid snacking between meals, ensure that you’re always hydrated and stick to your healthy, nutritious diet only. You’ll need a little perseverance but gaining weight is not a sprint, it takes patience and the results will be worth the wait. 
-		</p>
-	</div>
-</div>
-<div style="margin-left: 15px;">
- <h2>Weight Gain Recommendations</h2>
-    
-    <label for="goal">What's your goal?</label>
-    <select id="goal">
-        <option value="gainMuscle">Gain Muscle</option>
-        <option value="gainWeight">Gain Weight</option>
-    </select>
-    
-    <button style="background: #f0b27a;color: white;"onclick="showRecommendations()">Get Recommendations</button>
-    <br><br>
-    
-    <h3>Exercise Recommendations</h3>
-    <ul id="exerciseList"></ul><br>
-    
-    <h3>Food Recommendations</h3>
-    <ul id="foodList"></ul>
-</div>
+<div class="container section-padding">
+    <div class="text-center mb-5">
+        <span style="color: var(--primary); font-weight: 600; letter-spacing: 2px;">STRENGTH & VITALITY</span>
+        <h2 class="display-4">For Underweight Journey</h2>
+        <p class="text-muted">Building a stronger version of yourself starts with the right movement.</p>
+    </div>
 
+    <!-- Exercise Grid -->
+    <div class="exercise-grid">
+        <div class="exercise-card"><span>01</span> <h4>Push-ups</h4><p>Targets chest, shoulders, and triceps for upper body mass.</p></div>
+        <div class="exercise-card"><span>02</span> <h4>Pull-ups</h4><p>Focuses on biceps and the latissimus dorsi (back).</p></div>
+        <div class="exercise-card"><span>03</span> <h4>Squats</h4><p>The king of lower body exercises for leg and hip muscles.</p></div>
+        <div class="exercise-card"><span>04</span> <h4>Lunges</h4><p>Great for glutes, quads, and improving balance.</p></div>
+        <div class="exercise-card"><span>05</span> <h4>Bench Dips</h4><p>Isolation movement for building defined triceps.</p></div>
+        <div class="exercise-card"><span>06</span> <h4>Deadlifts</h4><p>Compound movement to increase overall body muscle mass.</p></div>
+    </div>
+
+    <!-- Food Section -->
+    <div class="row mt-5 g-0 food-box align-items-center">
+        <div class="col-lg-5 img-container">
+            <img src="rmFoodgain.png" alt="Healthy Food">
+        </div>
+        <div class="col-lg-7 food-content">
+            <h4>Nourish to Flourish</h4>
+            <p class="mt-4" style="line-height: 1.8;">
+                Being underweight often stems from a caloric deficit. To gain weight healthily, focus on <strong>nutrient-dense</strong> high-calorie foods. Rather than empty sugars, prioritize proteins and healthy fats that build muscle tissue. 
+                <br><br>
+                Consistency is key. Gaining weight is a marathon, not a sprint. Ensure you stay hydrated and combine these meals with the resistance training listed above for the best results.
+            </p>
+        </div>
+    </div>
+
+    <!-- Dynamic Goal Section -->
+    <div class="goal-section">
+        <div class="row">
+            <div class="col-lg-4">
+                <h3>Get Personalized Tips</h3>
+                <p>Choose your primary fitness goal to see tailored recommendations.</p>
+                <select id="goal" class="custom-select">
+                    <option value="gainMuscle">Gain Muscle Mass</option>
+                    <option value="gainWeight">Increase Overall Weight</option>
+                </select>
+                <button class="btn-custom" onclick="showRecommendations()">Get Plan</button>
+            </div>
+            <div class="col-lg-8 ps-lg-5">
+                <div id="resultsArea" style="display:none;">
+                    <h5>Recommended Exercises:</h5>
+                    <ul id="exerciseList" class="result-list mb-4"></ul>
+                    <h5>Recommended Superfoods:</h5>
+                    <ul id="foodList" class="result-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <footer>
-  <div class="footer-container">
-    <div class="footer-section about">
-      <h3>About Us</h3>
-      <p>
-        We are a team of passionate individuals dedicated to providing the best health and fitness resources.
-      </p>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h3>About Us</h3>
+                <p>Providing women with the tools and knowledge to take control of their health and fitness journey.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-md-center">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="calculator.html">BMI Calculator</a></li>
+                    <li><a href="quiz.html">Knowledge Quiz</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4 text-md-end">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><img src="facebook.png" alt="FB"></a>
+                    <a href="#"><img src="instagram.png" alt="IG"></a>
+                    <a href="#"><img src="twitter.png" alt="TW"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ladies'Fitness | Dedicated to Women's Wellness</p>
+        </div>
     </div>
-
-    <div class="footer-section links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="home.html">Home</a></li>
-        <li><a href="calculator.html">Calculate</a></li>
-        <li><a href="under.html">UnderWeight</a></li>
-        <li><a href="over.html">OverWeight</a></li>
-        <li><a href="quiz.html">Knowledge Quiz</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-section social">
-      <h3>Follow Us</h3>
-      <div class="social-icons">
-        <a href="#"><img src="facebook.png"></a>
-        <a href="#"><img src="instagram.png"></a>
-        <a href="#"><img src="twitter.png"></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2024 Ladies'Fitness | All Rights Reserved</p>
-  </div>
 </footer>
 
-<script type="text/javascript">
-	function showRecommendations() {
-    const goal = document.getElementById('goal').value;
+<script>
+    function showRecommendations() {
+        const goal = document.getElementById('goal').value;
+        const exerciseList = document.getElementById('exerciseList');
+        const foodList = document.getElementById('foodList');
+        const resultsArea = document.getElementById('resultsArea');
 
-    const exerciseList = document.getElementById('exerciseList');
-    const foodList = document.getElementById('foodList');
+        exerciseList.innerHTML = '';
+        foodList.innerHTML = '';
+        resultsArea.style.display = 'block';
 
-    // Clear previous recommendations
-    exerciseList.innerHTML = '';
-    foodList.innerHTML = '';
+        let exercises = [];
+        let foods = [];
 
-    let exercises = [];
-    let foods = [];
+        if (goal === 'gainMuscle') {
+            exercises = ['Heavy Weight Lifting', 'Push-Ups (3 sets)', 'Barbell Squats', 'Deadlifts'];
+            foods = ['Chicken Breast', 'Protein Shakes', 'Eggs & Oats', 'Greek Yogurt'];
+        } else {
+            exercises = ['Resistance Training', 'Swimming', 'Yoga for Balance', 'Bodyweight Squats'];
+            foods = ['Peanut Butter', 'Avocados', 'Whole Milk', 'Sweet Potatoes'];
+        }
 
-    if (goal === 'gainMuscle') {
-        exercises = [
-            'Weight Lifting',
-            'Push-Ups',
-            'Pull-Ups',
-            'Squats',
-            'Deadlifts'
-        ];
-        foods = [
-            'Lean Protein (Chicken, Fish, Eggs)',
-            'Complex Carbohydrates (Brown Rice, Oats)',
-            'Healthy Fats (Avocado, Nuts)',
-            'Vegetables (Spinach, Broccoli)',
-            'Whole Milk'
-        ];
-    } else if (goal === 'gainWeight') {
-        exercises = [
-            'Resistance Training',
-            'Yoga',
-            'Swimming',
-            'Bodyweight Exercises'
-        ];
-        foods = [
-            'High-Calorie Foods (Nuts, Cheese)',
-            'Protein Shakes',
-            'Full-Fat Dairy',
-            'Starchy Vegetables (Potatoes, Sweet Potatoes)',
-            'Healthy Oils (Olive Oil, Coconut Oil)'
-        ];
+        exercises.forEach(ex => {
+            let li = document.createElement('li');
+            li.innerText = ex;
+            exerciseList.appendChild(li);
+        });
+
+        foods.forEach(f => {
+            let li = document.createElement('li');
+            li.innerText = f;
+            foodList.appendChild(li);
+        });
+        
+        resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-
-    // Display exercise recommendations
-    exercises.forEach(exercise => {
-        const li = document.createElement('li');
-        li.innerText = exercise;
-        exerciseList.appendChild(li);
-    });
-
-    // Display food recommendations
-    foods.forEach(food => {
-        const li = document.createElement('li');
-        li.innerText = food;
-        foodList.appendChild(li);
-    });
-}
 </script>
+
 </body>
 </html>

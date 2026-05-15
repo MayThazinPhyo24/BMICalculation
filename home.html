@@ -1,117 +1,355 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>HomePage</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-	<link rel="stylesheet" type="text/css" href="style.css">
-	<link rel="stylesheet" type="text/css" href="calculatestyle.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ladies'Fitness | Empower Your Health</title>
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #f0b27a;
+            --secondary-color: #fdfcf0;
+            --dark-text: #2d3436;
+            --light-text: #636e72;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- GENERAL STYLES --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(240, 178, 122, 0.2);
+        }
+
+        .navbar-brand h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .navbar-brand span { color: var(--dark-text); }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: var(--dark-text) !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover { color: var(--primary-color) !important; }
+
+        .btn-quiz {
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 50px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #fef5ed 100%);
+        }
+
+        .subtitle {
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-text);
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(240, 178, 122, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(240, 178, 122, 0.4);
+            color: white;
+        }
+
+        .hero-img-wrapper img {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 20px 20px 60px #d9d9d9;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- BMI CARDS --- */
+        .bmi-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .bmi-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .bmi-card h4 { color: var(--primary-color); margin-bottom: 15px; }
+        .bmi-card p { font-weight: 600; font-size: 1.2rem; margin: 0; }
+
+        .bmi-card.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        .bmi-card.active h4 { color: white; }
+
+        /* --- CONTENT SECTION --- */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            margin-top: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .section-title { position: relative; margin-bottom: 40px; }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark-text);
+            color: var(--secondary-color);
+            padding: 80px 0 20px;
+            margin-top: 100px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover { color: var(--primary-color); padding-left: 5px; }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .social-icons img { width: 30px; filter: grayscale(1) invert(1); }
+        .social-icons a:hover { transform: scale(1.2); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+    </style>
 </head>
 <body>
-	<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid" style=" background: #f0b27a;
-  padding-right: 15px;
-  padding-left: 15px;">
-    <a class="navbar-brand" href="#"><h1>Ladies'Fitness</h1></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent" style="margin-top: 20px;">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="home.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="calculator.html">Calculate</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Recommendations
-          </a>
-          <ul class="dropdown-menu"style="background: #f0b27a;">
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="under.html">UnderWeight</a></li>
-            <li style="background: #f0b27a;"><a class="dropdown-item" href="over.html">OverWeight</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="quiz.html">Knowledge Quiz</a>
-        </li>
-        
-      </ul>
-      </div>
-  </div>
-</nav>
-		<div class="one" style="padding-left: 15px;font-size: 20px; padding-top: 10px;" >
-			<h4>BMI Calculation & Healthy Weight Plan</h4>
-			<p style="line-height: 40px;">Body mass index (BMI) estimates how healthy your weight is based on your height. There's no "perfect weight" that fits everyone, but BMI can help most adults understand their weight-related health risks. BMI is calculated for women by dividing weight in kilograms by height in meters squared.Your BMI is a measurement that is a ratio of your weight and height. It’s a good way to gauge whether your weight is in healthy proportion to your height.</p>
-			
-		</div>
-		<div class="two"><img src="yoga.webp" width="450" height="350"></li></div>
-	<hr>
 
-	<div class="context" style="font-size:20px">
-		<h3>About BMI</h3>
-		<h4>What Does My BMI Number Mean?</h4>
-		<p style="line-height:40px">Body mass index (BMI) is a measure of your weight relative to your height.<br>For all men and women 20 years old and older, the BMI measurement is classified into one of four main weight categories:</p>
-		<ul>
-			<li>Below 18.5: Underweight</li><br>
-			<li>18.5 – 24.9: Healthy Weight</li><br>
-			<li>25.0 – 29.9: Overweight</li><br>
-			<li>30.0 and above: Obesity</li><br>
-		</ul>
-		<p style="line-height:40px">People of Asian descent may have greater health risks at a lower BMI. People in this group may be placed in the overweight range if their BMI is between 23 and 25 and may have obesity if their BMI is 25 or greater.BMI does something similar: it expresses the relationship between your height and weight as a single number that is not dependent on frame size. Although the origin of the BMI is over 200 years old, it is fairly new as a measure of health.</p>
-	</div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><h1>Ladies'<span>Fitness</span></h1></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="calculator.html">Calculate</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="recDropdown" role="button" data-bs-toggle="dropdown">
+                            Recommendations
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="under.html">UnderWeight</a></li>
+                            <li><a class="dropdown-item" href="over.html">OverWeight</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link btn-quiz" href="quiz.html">Knowledge Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-	<div class="image">
-		<div class="left">
-			<img src="bmi.jpg" width="700" height="600">
-		</div>
-		<div class="right" style="font-size: 20px;">
-			<img src="body.jpg" width="460" height="250">
-			<p style="line-height:40px"><a href="https://www.who.int/news-room/facts-in-pictures/detail/6-facts-on-obesity">According to the WHO,</a> nearly three million people die yearly worldwide due to being overweight or obese. In addition, we are warmly welcome to discuss about your bmi and healthy life plans and give your our number please contact us.</p>
-      <a href="calculator.html"><button class="btn">Calculate Now</button></a>
-		</div>
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="subtitle">Personalized Wellness</span>
+                    <h1>BMI Calculation & <br>Healthy Weight Plan</h1>
+                    <p>Body mass index (BMI) is more than just a number—it’s a window into your health journey. We help you understand your unique profile with compassion and science-backed data.</p>
+                    <a href="calculator.html" class="cta-button">Calculate Your BMI</a>
+                </div>
+                <div class="col-lg-6 hero-img-wrapper text-center">
+                    <img src="yoga.webp" class="img-fluid" width="500" alt="Yoga Fitness">
+                </div>
+            </div>
+        </div>
+    </header>
 
-	</div>
+    <!-- BMI Info Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h3>What Does Your BMI Mean?</h3>
+            </div>
+            <p class="mb-5" style="max-width: 700px;">For adults 20 and older, BMI is classified into these categories. Remember, people of Asian descent may have different risk thresholds.</p>
+            
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="bmi-card">
+                        <h4>Underweight</h4>
+                        <p>Below 18.5</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="bmi-card active">
+                        <h4>Healthy</h4>
+                        <p>18.5 – 24.9</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="bmi-card">
+                        <h4>Overweight</h4>
+                        <p>25.0 – 29.9</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="bmi-card">
+                        <h4>Obesity</h4>
+                        <p>30.0 +</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Details Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="glass-box">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <img src="bmi.jpg" class="img-fluid rounded shadow" alt="BMI Table">
+                    </div>
+                    <div class="col-lg-7 ps-lg-5">
+                        <h3>About Your Health Ratio</h3>
+                        <p style="line-height: 2;">BMI expresses the relationship between your height and weight as a single number. While it's a 200-year-old concept, it remains a reliable baseline for identifying potential health risks.</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <img src="body.jpg" width="100" class="rounded-circle me-3" alt="Body Image">
+                            <p class="mb-0"><em>"Nearly 3 million people die yearly worldwide due to weight-related risks." - WHO</em></p>
+                        </div>
+                        <a href="calculator.html" class="btn btn-outline-dark mt-4 px-4 py-2 rounded-pill">Take Action Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-	<footer>
-  <div class="footer-container">
-    <div class="footer-section about">
-      <h3>About Us</h3>
-      <p>
-        We are a team of passionate individuals dedicated to providing the best health and fitness resources.
-      </p>
-    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <h3>About Us</h3>
+                    <p>We are a team of passionate individuals dedicated to providing the best health and fitness resources for women everywhere.</p>
+                </div>
+                <div class="col-lg-4 mb-5 px-lg-5">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="calculator.html">Calculate BMI</a></li>
+                        <li><a href="under.html">Underweight Tips</a></li>
+                        <li><a href="over.html">Overweight Tips</a></li>
+                        <li><a href="quiz.html">Knowledge Quiz</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-5">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><img src="facebook.png" alt="FB"></a>
+                        <a href="#"><img src="instagram.png" alt="IG"></a>
+                        <a href="#"><img src="twitter.png" alt="TW"></a>
+                    </div>
+                    <p class="mt-4">Contact us for personal plans.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ladies'Fitness | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
 
-    <div class="footer-section links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="home.html">Home</a></li>
-        <li><a href="calculator.html">Calculate</a></li>
-        <li><a href="under.html">UnderWeight</a></li>
-        <li><a href="over.html">OverWeight</a></li>
-        <li><a href="quiz.html">Knowledge Quiz</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-section social">
-      <h3>Follow Us</h3>
-      <div class="social-icons">
-        <a href="#"><img src="facebook.png"></a>
-        <a href="#"><img src="instagram.png"></a>
-        <a href="#"><img src="twitter.png"></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2024 Ladies'Fitness | All Rights Reserved</p>
-  </div>
-</footer>
-
-    
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
